@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3db3ff, #0077cc);
+      color: #fff;
+    }
+    .navbar {
+      background: #fff;
+      padding: 15px 25px;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+    .menu {
+      width: 220px;
+      background: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      padding-top: 60px;
+    }
+    .menu h2 {
+      text-align: center;
+      color: #0077cc;
+    }
+    .menu a {
+      display: block;
+      padding: 12px 25px;
+      text-decoration: none;
+      color: #000;
+      transition: 0.3s;
+    }
+    .menu a:hover {
+      background-color: #0077cc;
+      color: #fff;
+    }
+    .content {
+      margin-left: 240px;
+      padding: 50px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div>Welcome Admin</div>
+    <a href="/logout/"><button>Logout</button></a>
+  </div>
+  <div class="menu">
+    <h2>Admin Menu</h2>
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'admin_userinfo' %}">User Info</a>
+    <a href="/logout/">Logout</a>
+  </div>
+  <div class="content">
+    <h1>Dashboard</h1>
+    <p>This page is blank for now.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logged Out - Fitness Pro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .logout-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+        }
+        .logo {
+            margin-bottom: 30px;
+        }
+        .logo h1 {
+            color: #333;
+            font-size: 3em;
+            margin: 0;
+        }
+        .message {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        .links {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <div class="logo">
+            <h1>🏋️ Fitness Pro</h1>
+        </div>
+        
+        <div class="message">
+            <h2>You have been successfully logged out</h2>
+            <p>Thank you for using Fitness Pro. Stay fit and healthy!</p>
+        </div>
+
+        <div class="links">
+            <a href="{% url 'login' %}" class="btn">Login Again</a>
+            <a href="{% url 'home' %}" class="btn">Back to Home</a>
+        </div>
+
+        <div style="margin-top: 30px; color: #666;">
+            <p>See you soon! 💪</p>
+        </div>
+    </div>
+</body>
+</html>

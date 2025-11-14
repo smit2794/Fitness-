@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Info</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3db3ff, #0077cc);
+      color: #fff;
+    }
+    .navbar {
+      background: #fff;
+      padding: 15px 25px;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+    .menu {
+      width: 220px;
+      background: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      padding-top: 60px;
+    }
+    .menu h2 {
+      text-align: center;
+      color: #0077cc;
+    }
+    .menu a {
+      display: block;
+      padding: 12px 25px;
+      text-decoration: none;
+      color: #000;
+      transition: 0.3s;
+    }
+    .menu a:hover {
+      background-color: #0077cc;
+      color: #fff;
+    }
+    .content {
+      margin-left: 240px;
+      padding: 40px;
+    }
+    table {
+      width: 80%;
+      margin: 0 auto;
+      background: white;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      color: #000;
+    }
+    th {
+      background: #0077cc;
+      color: #fff;
+      padding: 12px;
+    }
+    td {
+      padding: 10px;
+      text-align: center;
+    }
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+    .btn-edit {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-delete {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div>Welcome Admin</div>
+    <a href="/logout/"><button>Logout</button></a>
+  </div>
+
+  <div class="menu">
+    <h2>Admin Menu</h2>
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'admin_userinfo' %}">User Info</a>
+    <a href="/logout/">Logout</a>
+  </div>
+
+  <div class="content">
+    <h1>All Registered Users</h1>
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color: yellow; text-align: center;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <table>
+      <tr>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.email }}</td>
+        <td>
+          <a href="{% url 'edit_user' user.id %}"><button class="btn-edit">Edit</button></a>
+          <a href="{% url 'delete_user' user.id %}"><button class="btn-delete">Delete</button></a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
